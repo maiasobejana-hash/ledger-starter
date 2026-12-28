@@ -1,0 +1,32 @@
+{
+  "name": "ledger-starter",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --outfile=app/ledger.js && tailwindcss -i src/style.css -o app/style.css --minify",
+    "dev": "wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.94.0",
+    "prettier": "^3.10.3",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "LEDGER_KEY": {
+        "description": "Create a unique random password of at least 32 characters. Save it in your password manager. Use this same key to sign in to your Ledger."
+      }
+    }
+  }
+}

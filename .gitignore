@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+!.dev.vars.example
+private/
+backups/
+*.log
+*.zip
+*.partial
+ledger*.json
+.DS_Store
